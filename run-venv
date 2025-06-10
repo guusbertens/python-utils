@@ -1,0 +1,20 @@
+#!/bin/bash
+
+python=python3
+venvpath=$(dirname $0)/pyvenv
+
+if ! which $python > /dev/null; then
+	echo "Python '$python' not found. Exiting." >&2
+	exit 1
+fi
+
+if [ ! -e $venvpath ]; then
+	$python -m venv $venvpath
+	source $venvpath/bin/activate
+	pip3 install --upgrade pip
+	pip3 install -e '.[dev]'
+else
+	source $venvpath/bin/activate
+fi
+
+exec "$@"

@@ -39,8 +39,8 @@ class FSM:
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        self.__state = self._FSM_INITIAL_STATE
-        self._fsm_event('enter')
+        self.__state = None
+        self._fsm_set_state(self._FSM_INITIAL_STATE)
 
     def _fsm_event(self, event, *args, **kwargs):
         if not self.__state: return

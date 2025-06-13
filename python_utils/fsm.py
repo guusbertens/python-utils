@@ -37,10 +37,10 @@ class FSM:
             fn = partialmethod(cls._fsm_event, event)
             setattr(cls, f'_{event}', fn)
 
-    def __init__(self):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         self.__state = self._FSM_INITIAL_STATE
         self._fsm_event('enter')
-        super().__init__()
 
     def _fsm_event(self, event, *args, **kwargs):
         if not self.__state: return

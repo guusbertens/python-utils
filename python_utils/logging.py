@@ -45,6 +45,6 @@ class LoggerMixin:
     After __init__, this class provides a self.logger with a sensible name.
     '''
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
         self.logger = get_logger_for(self)

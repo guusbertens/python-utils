@@ -3,6 +3,13 @@
 python=python3
 venvpath=$(dirname $0)/pyvenv
 
+if [ "$1" == "--clean" ]; then
+	echo "Removing venv $venvpath..." >&2
+	rm -rf "$venvpath"
+	echo "Done."
+	exit
+fi
+
 if ! which $python > /dev/null; then
 	echo "Python '$python' not found. Exiting." >&2
 	exit 1
